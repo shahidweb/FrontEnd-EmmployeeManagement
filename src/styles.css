@@ -1,3 +1,43 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+@theme {
+  --color-app-primary: #185FA5;
+  --color-app-secondary: #378ADD;
+  --color-app-accent: #B5D4F4;
+  --color-app-background: #F1EFE8;
+  --color-app-text: #2C2C2A;
+}
+
+:root {
+  --app-primary: #185FA5;
+  --app-secondary: #378ADD;
+  --app-accent: #B5D4F4;
+  --app-background: #F1EFE8;
+  --app-text: #2C2C2A;
+}
+
+@layer components {
+  .app-page {
+    @apply min-h-screen bg-app-background text-app-text;
+  }
+
+  .app-card {
+    @apply rounded-lg bg-white shadow-[0_24px_70px_rgba(44,44,42,0.12)];
+  }
+
+  .app-label {
+    @apply block text-sm font-medium text-app-text;
+  }
+
+  .app-input {
+    @apply mt-2 block h-12 w-full rounded-md border border-app-accent bg-white px-4 text-sm text-app-text outline-none transition placeholder:text-app-text/40 focus:border-app-secondary focus:ring-4 focus:ring-app-accent/60;
+  }
+
+  .app-link {
+    @apply text-sm font-medium text-app-primary hover:text-app-secondary;
+  }
+
+  .app-primary-button {
+    @apply flex h-12 w-full items-center justify-center rounded-md bg-app-primary px-5 text-sm font-semibold text-white transition hover:bg-app-secondary focus:outline-none focus:ring-4 focus:ring-app-accent;
+  }
+}

@@ -1,0 +1,150 @@
+<section class="space-y-6">
+  <div class="flex flex-col gap-4 border-b border-app-accent/70 pb-5 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-[0.16em] text-app-secondary">Overview</p>
+      <h2 class="mt-2 text-2xl font-semibold text-app-text sm:text-3xl">Good morning, Admin</h2>
+      <p class="mt-1 text-sm text-app-text/60">Here’s what’s happening across your organization today.</p>
+    </div>
+    <p class="text-sm font-medium text-app-text/55">Updated just now</p>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <article class="app-card border border-app-accent/70 p-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-sm font-medium text-app-text/60">Total employees</p>
+          <p class="mt-3 text-3xl font-semibold tracking-tight text-app-text">{{ dashboard().totalEmployee }}</p>
+        </div>
+        <span class="flex h-11 w-11 items-center justify-center rounded-md bg-app-accent/60 text-app-primary">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+        </span>
+      </div>
+      <p class="mt-4 text-xs font-semibold text-emerald-600">+12 this month</p>
+    </article>
+
+    <article class="app-card border border-app-accent/70 p-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-sm font-medium text-app-text/60">Total projects</p>
+          <p class="mt-3 text-3xl font-semibold tracking-tight text-app-text">{{ dashboard().totalProject }}</p>
+        </div>
+        <span class="flex h-11 w-11 items-center justify-center rounded-md bg-app-accent/60 text-app-primary">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" />
+            <path d="m4 7.5 8 4.5 8-4.5M12 12v9" />
+          </svg>
+        </span>
+      </div>
+      <p class="mt-4 text-xs font-semibold text-emerald-600">+8 this month</p>
+    </article>
+
+    <article class="app-card border border-app-accent/70 p-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-sm font-medium text-app-text/60">Active projects</p>
+          <p class="mt-3 text-3xl font-semibold tracking-tight text-app-text">{{ dashboard().totalProject }} </p>
+        </div>
+        <span class="flex h-11 w-11 items-center justify-center rounded-md bg-[#E6F4EA] text-emerald-700">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M5 12.5 9.5 17 19 7.5" />
+            <circle cx="12" cy="12" r="9" />
+          </svg>
+        </span>
+      </div>
+      <p class="mt-4 text-xs font-semibold text-app-text/50">78% of all projects</p>
+    </article>
+
+    <article class="app-card border border-app-accent/70 p-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-sm font-medium text-app-text/60">New this week</p>
+          <p class="mt-3 text-3xl font-semibold tracking-tight text-app-text">24</p>
+        </div>
+        <span class="flex h-11 w-11 items-center justify-center rounded-md bg-[#FFF1D6] text-[#A15C00]">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 5v14M5 12h14" />
+            <circle cx="12" cy="12" r="9" />
+          </svg>
+        </span>
+      </div>
+      <p class="mt-4 text-xs font-semibold text-app-text/50">Across all departments</p>
+    </article>
+  </div>
+
+  <div class="grid gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(280px,0.55fr)]">
+    <article class="overflow-hidden rounded-lg border border-app-accent/70 bg-white">
+      <div class="flex items-center justify-between gap-4 border-b border-app-accent/60 px-5 py-5 sm:px-6">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.14em] text-app-secondary">People</p>
+          <h3 class="mt-1 text-xl font-semibold text-app-text">Recently added employees</h3>
+        </div>
+        <a routerLink="/admin/emp-list" class="app-link whitespace-nowrap">View all</a>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-app-accent/60">
+          <thead class="bg-app-background/70">
+            <tr>
+              <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-[0.12em] text-app-text/55 sm:px-6">Employee</th>
+              <th class="hidden px-5 py-3 text-left text-xs font-semibold uppercase tracking-[0.12em] text-app-text/55 md:table-cell">Department</th>
+              <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-[0.12em] text-app-text/55">Role</th>
+              <th class="hidden px-5 py-3 text-right text-xs font-semibold uppercase tracking-[0.12em] text-app-text/55 sm:table-cell">Joined</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-app-accent/45">
+            @for (employee of dashboard().recentEmployee; track employee.employeeId) {
+            <tr class="transition hover:bg-app-background/60">
+              <td class="whitespace-nowrap px-5 py-4 sm:px-6">
+                <div class="flex items-center gap-3">
+                  <!-- <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-app-accent/60 text-xs font-bold text-app-primary">{{ getInitials(employee.employeeName) }}</span> -->
+                  <div class="min-w-0">
+                    <p class="truncate text-sm font-semibold text-app-text">{{ employee.employeeName }}</p>
+                    <p class="truncate text-xs text-app-text/55">{{ employee.emailId }}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="hidden whitespace-nowrap px-5 py-4 text-sm text-app-text/65 md:table-cell">Department {{ employee.deptId }}</td>
+              <td class="whitespace-nowrap px-5 py-4"><span class="rounded-full bg-app-accent/45 px-3 py-1 text-xs font-semibold text-app-primary">{{ employee.role }}</span></td>
+              <td class="hidden whitespace-nowrap px-5 py-4 text-right text-sm text-app-text/60 sm:table-cell">{{ employee.createdDate | date:'dd MMM yyyy' }}</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="app-card border border-app-accent/70 p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.14em] text-app-secondary">Shortcuts</p>
+          <h3 class="mt-1 text-xl font-semibold text-app-text">Quick actions</h3>
+        </div>
+        <span class="flex h-10 w-10 items-center justify-center rounded-md bg-app-background text-app-primary">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18" /></svg>
+        </span>
+      </div>
+
+      <div class="mt-6 space-y-3">
+        <a routerLink="/admin/emp-new" class="group flex items-center gap-3 rounded-md border border-app-accent/70 p-3 transition hover:border-app-secondary hover:bg-app-background/70">
+          <span class="flex h-9 w-9 items-center justify-center rounded-md bg-app-accent/60 text-app-primary"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" /></svg></span>
+          <span class="flex-1"><span class="block text-sm font-semibold text-app-text">Add employee</span><span class="block text-xs text-app-text/55">Create a new employee record</span></span>
+          <span class="text-app-text/35 transition group-hover:translate-x-1 group-hover:text-app-primary">→</span>
+        </a>
+        <a routerLink="/admin/projects" class="group flex items-center gap-3 rounded-md border border-app-accent/70 p-3 transition hover:border-app-secondary hover:bg-app-background/70">
+          <span class="flex h-9 w-9 items-center justify-center rounded-md bg-app-accent/60 text-app-primary"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" /><path d="m4 7.5 8 4.5 8-4.5" /></svg></span>
+          <span class="flex-1"><span class="block text-sm font-semibold text-app-text">Manage projects</span><span class="block text-xs text-app-text/55">Review project progress</span></span>
+          <span class="text-app-text/35 transition group-hover:translate-x-1 group-hover:text-app-primary">→</span>
+        </a>
+        <a routerLink="/admin/project-assignment" class="group flex items-center gap-3 rounded-md border border-app-accent/70 p-3 transition hover:border-app-secondary hover:bg-app-background/70">
+          <span class="flex h-9 w-9 items-center justify-center rounded-md bg-app-accent/60 text-app-primary"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></svg></span>
+          <span class="flex-1"><span class="block text-sm font-semibold text-app-text">Assign employees</span><span class="block text-xs text-app-text/55">Build project teams</span></span>
+          <span class="text-app-text/35 transition group-hover:translate-x-1 group-hover:text-app-primary">→</span>
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
