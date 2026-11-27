@@ -158,7 +158,7 @@ export class Department {
         departmentName: department.name,
         departmentLogo: department.reference,
       };
-      this.departService.deleteParentDepartment(payload).subscribe({
+      this.departService.deleteParentDepartment(payload.departmentId ?? 0).subscribe({
         next: () => this.refreshAfterMutation('Department deleted.'),
         error: (error) => this.handleMutationError('deleting department', error),
       });
@@ -170,7 +170,7 @@ export class Department {
       parentDeptId: department.parentId ?? 0,
       departmentName: department.name,
     };
-    this.departService.deleteChildDepartment(payload).subscribe({
+    this.departService.deleteChildDepartment(payload.childDeptId ?? 0).subscribe({
       next: () => this.refreshAfterMutation('Child department deleted.'),
       error: (error) => this.handleMutationError('deleting child department', error),
     });
@@ -194,9 +194,10 @@ export class Department {
         departmentName,
         departmentLogo: this.departmentForm.departmentLogo.trim(),
       };
+      delete payload.departmentId
       const request = this.editingDepartmentId === null
         ? this.departService.createParentDepartment(payload)
-        : this.departService.updateParentDepartment(payload);
+        : this.departService.updateParentDepartment(payload, this.editingDepartmentId);
       request.subscribe({
         next: () => this.refreshAfterMutation(this.editingDepartmentId === null ? 'Department added.' : 'Department updated.'),
         error: (error) => this.handleMutationError('saving department', error),
@@ -209,9 +210,11 @@ export class Department {
       parentDeptId: this.departmentForm.parentDeptId!,
       departmentName,
     };
+    const childDeptId = this.editingDepartmentId ?? 0
+    delete payload.childDeptId
     const request = this.editingDepartmentId === null
       ? this.departService.createChildDepartment(payload)
-      : this.departService.updateChildDepartment(payload);
+      : this.departService.updateChildDepartment(payload, this.editingDepartmentId);
     request.subscribe({
       next: () => this.refreshAfterMutation(this.editingDepartmentId === null ? 'Child department added.' : 'Child department updated.'),
       error: (error) => this.handleMutationError('saving child department', error),

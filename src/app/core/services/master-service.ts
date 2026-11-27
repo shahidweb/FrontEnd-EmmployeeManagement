@@ -13,7 +13,7 @@ export class MasterService {
     }
 
     getAllChildDepartmentById(id: number) {
-        return this.genericService.get_api(`${EndPoint.CHILD_DEPARTMENT_BY_PARENTID}?deptId=${id}`)
+        return this.genericService.get_api(`${EndPoint.CHILD_DEPARTMENT}?deptId=${id}`)
     }
 
     getAllProjectEmployees<T>() {

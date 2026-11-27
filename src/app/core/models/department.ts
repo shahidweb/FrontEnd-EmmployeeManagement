@@ -11,13 +11,13 @@ export interface IChildDepartment {
 }
 
 export interface ParentDepartmentPayload {
-  departmentId: number;
+  departmentId?: number;
   departmentName: string;
   departmentLogo: string;
 }
 
 export interface ChildDepartmentPayload {
-  childDeptId: number;
+  childDeptId?: number;
   parentDeptId: number;
   departmentName: string;
 }

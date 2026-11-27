@@ -7,15 +7,18 @@ export const AuthGlobalConst = {
 export const EndPoint ={
     LOGIN:"auth/login",
     DASHBOARD: "dashboards",
+
+    PARENT_DEPARTMENT:"parentDepartments",
+    CHILD_DEPARTMENT: "childDepartments",
     
-    PARENT_DEPARTMENT:"GetParentDepartment",
-    CHILD_DEPARTMENT_BY_PARENTID: "GetChildDepartmentByParentId",
-    CREATE_PARENT_DEPARTMENT: "AddNewDepartment",
-    UPDATE_PARENT_DEPARTMENT: "UpdateDepartment",
-    DELETE_PARENT_DEPARTMENT: "DeleteDepartment",
-    CREATE_CHILD_DEPARTMENT: "AddNewChildDepartment",
-    UPDATE_CHILD_DEPARTMENT: "UpdateChildDepartment",
-    DELETE_CHILD_DEPARTMENT: "DeleteChildDepartment",
+    // CREATE_PARENT_DEPARTMENT: "parentDepartments",
+    // UPDATE_PARENT_DEPARTMENT: "parentDepartments",
+    // DELETE_PARENT_DEPARTMENT: "parentDepartments",
+    
+    // CREATE_CHILD_DEPARTMENT: "childDepartments",
+    // UPDATE_CHILD_DEPARTMENT: "childDepartments",
+    // DELETE_CHILD_DEPARTMENT: "childDepartments",
+    // CHILD_DEPARTMENT_BY_PARENTID: "childDepartments",
     
     EMPLOYEE:"GetEmployee",
     ALL_EMPLOYEES:"GetAllEmployees",

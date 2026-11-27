@@ -6,58 +6,40 @@ import { EndPoint } from '../core/models/auth-constant';
 
 @Service()
 export class DepartService {
-     genericService = inject(GenericService);
+    genericService = inject(GenericService);
 
     getParentDepartment(): Observable<IParentDepartment[]> {
-         return this.getList<IParentDepartment>(`${EndPoint.PARENT_DEPARTMENT}`);
+        return this.getList<IParentDepartment>(`${EndPoint.PARENT_DEPARTMENT}`);
     }
 
     getChildDepartments(parentId: number): Observable<IChildDepartment[]> {
-         return this.getList<IChildDepartment>(
-            `${EndPoint.CHILD_DEPARTMENT_BY_PARENTID}?deptId=${parentId}`,
+        return this.getList<IChildDepartment>(
+            `${EndPoint.CHILD_DEPARTMENT}?deptId=${parentId}`,
         );
     }
 
     createParentDepartment(payload: ParentDepartmentPayload): Observable<unknown> {
-        return this.genericService.post_api<unknown, ParentDepartmentPayload>(
-            EndPoint.CREATE_PARENT_DEPARTMENT,
-            payload,
-        );
+        return this.genericService.post_api<unknown, ParentDepartmentPayload>(EndPoint.PARENT_DEPARTMENT, payload);
     }
 
-    updateParentDepartment(payload: ParentDepartmentPayload): Observable<unknown> {
-        return this.genericService.put_api<unknown, ParentDepartmentPayload>(
-            EndPoint.UPDATE_PARENT_DEPARTMENT,
-            payload,
-        );
+    updateParentDepartment(payload: ParentDepartmentPayload, departmentId: number): Observable<unknown> {
+        return this.genericService.put_api<unknown, ParentDepartmentPayload>(`${EndPoint.PARENT_DEPARTMENT}/${departmentId}`, payload,);
     }
 
-    deleteParentDepartment(payload: ParentDepartmentPayload): Observable<unknown> {
-        return this.genericService.delete_api<unknown, ParentDepartmentPayload>(
-            EndPoint.DELETE_PARENT_DEPARTMENT,
-            payload,
-        );
+    deleteParentDepartment(departmentId: number): Observable<unknown> {
+        return this.genericService.delete_api<unknown, ParentDepartmentPayload>(`${EndPoint.PARENT_DEPARTMENT}/${departmentId}`);
     }
 
     createChildDepartment(payload: ChildDepartmentPayload): Observable<unknown> {
-        return this.genericService.post_api<unknown, ChildDepartmentPayload>(
-            EndPoint.CREATE_CHILD_DEPARTMENT,
-            payload,
-        );
+        return this.genericService.post_api<unknown, ChildDepartmentPayload>(EndPoint.CHILD_DEPARTMENT, payload,);
     }
 
-    updateChildDepartment(payload: ChildDepartmentPayload): Observable<unknown> {
-        return this.genericService.put_api<unknown, ChildDepartmentPayload>(
-            EndPoint.UPDATE_CHILD_DEPARTMENT,
-            payload,
-        );
+    updateChildDepartment(payload: ChildDepartmentPayload, childId: number): Observable<unknown> {
+        return this.genericService.put_api<unknown, ChildDepartmentPayload>(`${EndPoint.CHILD_DEPARTMENT}/${childId}`, payload);
     }
 
-    deleteChildDepartment(payload: ChildDepartmentPayload): Observable<unknown> {
-        return this.genericService.delete_api<unknown, ChildDepartmentPayload>(
-            EndPoint.DELETE_CHILD_DEPARTMENT,
-            payload,
-        );
+    deleteChildDepartment(childId: number): Observable<unknown> {
+        return this.genericService.delete_api<unknown, ChildDepartmentPayload>(`${EndPoint.CHILD_DEPARTMENT}${childId}`);
     }
 
     private getList<T>(endpoint: string): Observable<T[]> {
