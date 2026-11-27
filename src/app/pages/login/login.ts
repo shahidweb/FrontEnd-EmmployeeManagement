@@ -13,7 +13,7 @@ import { AuthGlobalConst } from '../../core/models/auth-constant';
 export class Login {
 
   login = {
-    userName: '',
+    username: '',
     password: '',
   }
 
@@ -24,10 +24,11 @@ export class Login {
     if (form.valid) {
       this.authService.loginUser(form.value).subscribe({
         next: (res: any) => {
-          if (res.result) {
-            console.info(res.message);
+          if (res.success) {
+            console.log('ss', res)
             this.router.navigateByUrl("admin/dashboard");
-            localStorage.setItem(AuthGlobalConst.LOGIN_KEY, JSON.stringify(res.data))
+            localStorage.setItem(AuthGlobalConst.LOGIN_KEY, JSON.stringify(res.data['employee']))
+            localStorage.setItem(AuthGlobalConst.AUTHORIZATION, JSON.stringify(res.data['token']))
           }
           else {
             console.warn(res.message)

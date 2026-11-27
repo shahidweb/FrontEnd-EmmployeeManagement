@@ -6,7 +6,7 @@ import { HttpClient } from "@angular/common/http";
 @Service()
 export class GenericService{
     http = inject(HttpClient);
-    API_URL = environment.API_URL;
+    API_URL = environment.local_URL;
     
 
     get_api<T>(endpoint:string){

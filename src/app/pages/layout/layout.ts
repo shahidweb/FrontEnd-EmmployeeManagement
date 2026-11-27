@@ -35,6 +35,7 @@ export class Layout {
   }
 
   onLogout() {
-    localStorage.removeItem(AuthGlobalConst.LOGIN_KEY)
+    localStorage.removeItem(AuthGlobalConst.LOGIN_KEY);
+    localStorage.removeItem(AuthGlobalConst.AUTHORIZATION)
   }
 }

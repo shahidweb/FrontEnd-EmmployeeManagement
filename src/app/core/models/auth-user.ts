@@ -7,7 +7,7 @@ export interface IAuthUser {
     password: string
     gender: string
     role: string
-    createdDate: string
+    createdAt: string
 }
 
 export class EmpModel {
@@ -19,7 +19,7 @@ export class EmpModel {
     password = '';
     gender = '';
     role = '';
-    createdDate = '';
+    createdAt = '';
 }
 
 export interface IParentList {

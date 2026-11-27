@@ -79,7 +79,7 @@ export class Empform implements OnInit {
       return;
     }
     const payload = { ...this.empForm }
-    payload.createdDate = new Date().toISOString();
+    payload.createdAt = new Date().toISOString();
     let formObs$ = payload.employeeId > 0 ? this.empService.updateEmployee(payload, payload.employeeId) : this.empService.createNewEmployee(payload);
     formObs$.subscribe({
       next: (res) => {

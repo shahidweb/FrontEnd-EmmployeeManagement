@@ -4,12 +4,19 @@ import { RouterLink } from '@angular/router';
 import { DashService } from '../../services/dash-service';
 import { IProject } from '../../core/models/project';
 import { EmpModel } from '../../core/models/auth-user';
+import { DEPARTMENT_MAP } from '../../core/models/department.constants';
 
+interface dashboardResponse {
+  data: IDashboard,
+  message: string,
+  success: boolean
+}
 interface IDashboard {
   totalEmployee: number;
   totalProject: number;
   recentEmployee: EmpModel[];
   recentProjects: IProject[];
+  createDate:any,
 }
 
 @Component({
@@ -25,21 +32,23 @@ export class Dashboard {
     totalProject: 0,
     recentEmployee: [] as EmpModel[],
     recentProjects: [] as IProject[],
+    createDate:''
   });
+  DEPARTMENTS = DEPARTMENT_MAP
 
   ngOnInit() {
     this.getDashboardData();
   }
 
   getDashboardData() {
-    this.dashService.getDashboard<IDashboard>().subscribe({
-      next: (data: IDashboard) => {
-        this.dashboard.set(data);
+    this.dashService.getDashboard<dashboardResponse>().subscribe({
+      next: (res: dashboardResponse) => {
+        this.dashboard.set(res.data);
       },
       error: (err) => {
         console.error('Error fetching dashboard data:', err);
       },
     });
   }
-  
+
 }

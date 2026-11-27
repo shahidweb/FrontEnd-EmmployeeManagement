@@ -1,11 +1,12 @@
 
 export const AuthGlobalConst = {
-    LOGIN_KEY: 'current-user'
+    LOGIN_KEY: 'current-user',
+    AUTHORIZATION: 'token'
 }
 
 export const EndPoint ={
-    LOGIN:"login",
-    DASHBOARD: "GetDashboard",
+    LOGIN:"auth/login",
+    DASHBOARD: "dashboards",
     
     PARENT_DEPARTMENT:"GetParentDepartment",
     CHILD_DEPARTMENT_BY_PARENTID: "GetChildDepartmentByParentId",
@@ -45,3 +46,4 @@ export const EndPoint ={
     DELETE_LEAVE_REQUEST: "DeleteLeaveRequestId"
 
 }
+
