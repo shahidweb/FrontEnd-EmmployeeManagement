@@ -1,9 +1,9 @@
 import { DatePipe } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { HttpErrorResponse } from '@angular/common/http';
 import { AuthGlobalConst } from '../../core/models/auth-constant';
-import { IAuthUser, EmpModel } from '../../core/models/auth-user';
+import { EmpModel, IAuthUser } from '../../core/models/auth-user';
 import {
   IApiResponse,
   IEarnedLeave,
@@ -81,14 +81,14 @@ export class LeaveManagement {
   loadDashboard() {
     if (this.isAdmin) {
       this.leaveService.getHrLeaveDashboard().subscribe({
-        next: (data) => this.hrDashboard.set(data),
+        next: (res) => this.hrDashboard.set(res.data),
         error: (error: unknown) => this.showError(error),
       });
       return;
     }
 
     this.leaveService.getEmployeeLeaveDashboard().subscribe({
-      next: (data) => this.employeeDashboard.set(data),
+      next: (res) => this.employeeDashboard.set(res.data),
       error: (error: unknown) => this.showError(error),
     });
   }
@@ -118,7 +118,7 @@ export class LeaveManagement {
     this.loading.set(true);
     request.subscribe({
       next: (response) => {
-        if (!response.result && response.data === null && !response.message) {
+        if (!response.success && response.data === null && !response.message) {
           this.earnedLeaves.set([]);
           this.loading.set(false);
           return;
@@ -166,9 +166,9 @@ export class LeaveManagement {
 
   loadEmployees() {
     this.employeeService.getAllEmployees<EmpModel[]>().subscribe({
-      next: (employees) => {
-        if (Array.isArray(employees)) {
-          this.employees.set(employees);
+      next: (emp:any) => {
+        if (Array.isArray(emp.employees)) {
+          this.employees.set(emp.employees);
         } else {
           this.showError('The employee list response was not an array.');
         }
@@ -184,7 +184,7 @@ export class LeaveManagement {
     }
 
     this.runMutation(
-      this.leaveService.addLeaveType({ leaveTypeId: 0, typeName }),
+      this.leaveService.addLeaveType({typeName }),
       'Leave type added.',
       () => {
         this.leaveTypeForm = { typeName: '' };
@@ -202,7 +202,6 @@ export class LeaveManagement {
 
     this.runMutation(
       this.leaveService.addEarnedLeave({
-        earnedLeaveId: 0,
         employeeId,
         totalEarnedLeaves,
         totalSickEarnedLeaves,
@@ -228,12 +227,11 @@ export class LeaveManagement {
     const end = new Date(`${endDate}T00:00:00`).toISOString();
     this.runMutation(
       this.leaveService.createLeaveRequest({
-        leaveId: 0,
         employeeId: this.employeeId,
         leaveTypeId,
         startDate: start,
         endDate: end,
-        status: 'Approved',
+        status: 'Pending',
         reason: reason.trim(),
         requestDate: new Date().toISOString(),
       }),
@@ -296,7 +294,7 @@ export class LeaveManagement {
   }
 
   private readApiData<T>(response: IApiResponse<T>, fallbackMessage: string): T | null {
-    if (!response.result) {
+    if (!response.success) {
       this.errorMessage.set(response.message || fallbackMessage);
       return null;
     }
@@ -314,7 +312,7 @@ export class LeaveManagement {
     request.subscribe({
       next: (response) => {
         this.saving.set(false);
-        if (!response.result) {
+        if (!response.success) {
           this.errorMessage.set(response.message || 'The operation could not be completed.');
           return;
         }

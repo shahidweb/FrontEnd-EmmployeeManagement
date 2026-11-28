@@ -3,7 +3,10 @@ import { AuthGlobalConst } from '../models/auth-constant';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
-  const token = JSON.parse(localStorage.getItem(AuthGlobalConst.AUTHORIZATION) || "")
+  if(req.url.includes('login')){
+    return next(req);
+  }
+  const token = JSON.parse(localStorage.getItem(AuthGlobalConst.AUTHORIZATION) || "");
 
   const cloneReq = req.clone({
     setHeaders: {

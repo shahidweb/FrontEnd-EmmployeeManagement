@@ -1,6 +1,6 @@
 export interface IApiResponse<T> {
   message: string;
-  result: boolean;
+  success: boolean;
   data: T;
 }
 
@@ -10,7 +10,6 @@ export interface ILeaveType {
 }
 
 export interface ILeaveTypePayload {
-  leaveTypeId: number;
   typeName: string;
 }
 
@@ -24,7 +23,6 @@ export interface IEarnedLeave {
 }
 
 export interface IEarnedLeavePayload {
-  earnedLeaveId: number;
   employeeId: number;
   totalEarnedLeaves: number;
   totalSickEarnedLeaves: number;
@@ -46,7 +44,7 @@ export interface ILeaveRequest {
 }
 
 export interface ILeaveRequestPayload {
-  leaveId: number;
+  leaveId?: number;
   employeeId: number;
   leaveTypeId: number;
   startDate: string;

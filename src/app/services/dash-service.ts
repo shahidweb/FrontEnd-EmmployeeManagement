@@ -7,7 +7,7 @@ export class DashService {
     genericService = inject(GenericService);
 
     getDashboard<T>() {
-        return this.genericService.get_api<T>(`${EndPoint.DASHBOARD}/admin`)
+        return this.genericService.get_api<T>(`${EndPoint.ADMIN_DASHBOARD}`)
     }
 
 }

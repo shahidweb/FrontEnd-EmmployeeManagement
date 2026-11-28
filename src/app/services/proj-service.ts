@@ -9,19 +9,19 @@ export class ProjService {
     genericService = inject(GenericService);
 
     getAllProjects<T>() {
-        return this.genericService.get_api<T>(`${EndPoint.ALL_PROJECT}`)
+        return this.genericService.get_api<T>(`${EndPoint.PROJECT}`)
     }
 
     createNewProject(payload: IProject): Observable<IProject> {
-        return this.genericService.post_api<IProject, IProject>(`${EndPoint.CREATE_PROJECT}`, payload)
+        return this.genericService.post_api<IProject, IProject>(`${EndPoint.PROJECT}`, payload)
     }
 
     updateProject<T>(id: number, payload: T): Observable<T> {
-        return this.genericService.put_api<T, any>(`${EndPoint.UPDATE_PROJECT}/${id}`, payload)
+        return this.genericService.put_api<T, any>(`${EndPoint.PROJECT}/${id}`, payload)
     }
 
     deleteProject<T>(id: number): Observable<T> {
-        return this.genericService.delete_api<T>(`${EndPoint.DELETE_PROJECT}/${id}`)
+        return this.genericService.delete_api<T>(`${EndPoint.PROJECT}/${id}`)
     }
 
     createNewProjectEmployee<T>(payload: T): Observable<T> {

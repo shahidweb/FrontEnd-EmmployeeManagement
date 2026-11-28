@@ -86,7 +86,7 @@
         <div class="flex items-start justify-between gap-4 py-3">
           <dt class="text-sm text-app-text/60">Member since</dt>
           <dd class="text-right text-sm font-semibold text-app-text">
-            {{ currentUser.createdDate ? (currentUser.createdDate | date: 'MMM d, y') : 'Not available' }}
+            {{ currentUser.createdAt ? (currentUser.createdAt | date: 'MMM d, y') : 'Not available' }}
           </dd>
         </div>
       </dl>

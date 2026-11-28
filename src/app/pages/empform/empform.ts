@@ -35,7 +35,7 @@ export class Empform implements OnInit {
   getEmpById() {
     this.empService.getEmployeeById<EmpModel>(this.id).subscribe({
       next: (res) => {
-        const emp = res as EmpModel;
+        const emp = res.data;
         if (emp) {
           this.empForm = emp;
           this.getChildDepartment({ target: { value: emp.deptId } });
