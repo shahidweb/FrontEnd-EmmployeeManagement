@@ -78,9 +78,18 @@ export class Empform implements OnInit {
       console.warn('form is not valid; Please check');
       return;
     }
-    const payload = { ...this.empForm }
-    payload.createdAt = new Date().toISOString();
-    let formObs$ = payload.employeeId > 0 ? this.empService.updateEmployee(payload, payload.employeeId) : this.empService.createNewEmployee(payload);
+    const payload: any = { ...this.empForm }
+    if (payload.employeeId === 0) {
+      payload.createdAt = new Date().toISOString();
+    }
+
+    payload.deptId = +payload.deptId;
+    delete payload.employeeId;
+    delete payload.createdAt;
+
+    let formObs$ = this.empForm.employeeId > 0 ?
+      this.empService.updateEmployee(payload, this.empForm.employeeId) :
+      this.empService.createNewEmployee(payload);
     formObs$.subscribe({
       next: (res) => {
         this.router.navigate(['/admin/emp-list'])

@@ -12,7 +12,7 @@ export class EmpService {
 
     getAllEmployees<T>() {
         return this.genericService.get_api<IApiResponse<T>>(`${EndPoint.EMPLOYEE}`).pipe(
-            map(res=>res.data)
+            map((res:any)=>res.data.employees)
         )
     }
 
