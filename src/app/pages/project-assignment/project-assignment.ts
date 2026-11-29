@@ -77,8 +77,8 @@ export class ProjectAssignment implements OnDestroy {
 
   getProjectEmployeeAssignments() {
     this.masterService.getAllProjectEmployees<EmployeeProjectAssignment[]>()
-      .subscribe((assignments) => {
-        this.projectEmployeeAssignments.set(assignments);
+      .subscribe((res) => {
+        this.projectEmployeeAssignments.set(res.data);
       });
   }
 
@@ -93,7 +93,7 @@ export class ProjectAssignment implements OnDestroy {
     }
 
     const formValue = this.assignmentForm.getRawValue();
-    const assignment: EmployeeProjectAssignment = {
+    const assignment:any = {
       empProjectId: 0,
       projectId: Number(formValue.projectId),
       empId: Number(formValue.empId),
@@ -103,6 +103,9 @@ export class ProjectAssignment implements OnDestroy {
     };
 
     assignment.assignedDate = new Date(assignment.assignedDate).toISOString();
+    delete assignment.empProjectId;
+    delete assignment.isActive
+    console.log(assignment)
     this.proService.createNewProjectEmployee<EmployeeProjectAssignment>(assignment)
     .subscribe({
       next: (response) => {

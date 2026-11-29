@@ -61,8 +61,8 @@ export class Projects {
 
   getAllProjects() {
     this.projectService.getAllProjects<IProject[]>().subscribe({
-      next: (data) => {
-        this.projects.set(data);
+      next: (res) => {
+        this.projects.set(res.data);
       },
       error: (error) => {
         console.error('Error fetching projects:', error);
@@ -109,9 +109,13 @@ export class Projects {
       return;
     }
 
-    const formValue = this.projectForm.getRawValue() as IProject;
+    const formValue:any = this.projectForm.getRawValue() as IProject;
     formValue.startDate = new Date(formValue.startDate).toISOString();
     let currentId = this.editingProjectId; // for clarity, store the current editing project ID in a variable
+    delete formValue.projectId;
+    delete formValue.status;
+    formValue.leadByEmpId = +formValue.leadByEmpId;
+
     if (currentId !== null) {
       this.projectService.updateProject(currentId, formValue).subscribe({
         next: () => {

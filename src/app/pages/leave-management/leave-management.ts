@@ -166,9 +166,9 @@ export class LeaveManagement {
 
   loadEmployees() {
     this.employeeService.getAllEmployees<EmpModel[]>().subscribe({
-      next: (emp:any) => {
-        if (Array.isArray(emp.employees)) {
-          this.employees.set(emp.employees);
+      next: (employees:any) => {
+        if (Array.isArray(employees)) {
+          this.employees.set(employees);
         } else {
           this.showError('The employee list response was not an array.');
         }

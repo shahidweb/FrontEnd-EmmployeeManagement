@@ -2,6 +2,7 @@ import { inject, Service } from '@angular/core';
 import { GenericService } from './generic-serivice';
 import { EndPoint } from '../models/auth-constant';
 import { of } from 'rxjs';
+import { IApiResponse } from '../models/leave';
 
 @Service()
 export class MasterService {
@@ -17,7 +18,7 @@ export class MasterService {
     }
 
     getAllProjectEmployees<T>() {
-        return this.genericService.get_api<T>(`${EndPoint.ALL_PROJECT_EMPLOYEES}`)
+        return this.genericService.get_api<IApiResponse<T>>(`${EndPoint.PROJECT}`)
     }
 
     getAllRoles(){

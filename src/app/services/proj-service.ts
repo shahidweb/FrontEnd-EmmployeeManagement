@@ -3,13 +3,14 @@ import { IProject } from '../core/models/project';
 import { Observable } from 'rxjs';
 import { GenericService } from '../core/services/generic-serivice';
 import { EndPoint } from '../core/models/auth-constant';
+import { IApiResponse } from '../core/models/leave';
 
 @Service()
 export class ProjService {
     genericService = inject(GenericService);
 
     getAllProjects<T>() {
-        return this.genericService.get_api<T>(`${EndPoint.PROJECT}`)
+        return this.genericService.get_api<IApiResponse<T>>(`${EndPoint.PROJECT}`)
     }
 
     createNewProject(payload: IProject): Observable<IProject> {
@@ -25,7 +26,7 @@ export class ProjService {
     }
 
     createNewProjectEmployee<T>(payload: T): Observable<T> {
-        return this.genericService.post_api<T, any>(`${EndPoint.CREATE_PROJECT_EMPLOYEE}`, payload)
+        return this.genericService.post_api<T, any>(`${EndPoint.PROJECT_EMPLOYEE}`, payload)
     }
 
 
